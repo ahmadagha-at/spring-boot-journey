@@ -1,0 +1,301 @@
+### ClassRoom Endpoints
+
+# 1. Get all classrooms
+GET http://localhost:8080/api/classes
+Accept: application/json
+
+###
+# 2. Create ClassRoom
+POST http://localhost:8080/api/classes
+Content-Type: application/json
+
+{
+  "name": "Class 1B"
+}
+
+###
+# 3. Create ClassRoom (Validation Failure - blank name)
+POST http://localhost:8080/api/classes
+Content-Type: application/json
+
+{
+  "name": ""
+}
+
+###
+# 4. Create ClassRoom (Duplicate Check - run twice)
+POST http://localhost:8080/api/classes
+Content-Type: application/json
+
+{
+  "name": "Class 1A"
+}
+
+###
+# 5. Get ClassRoom by ID (Non-existent -> 404)
+GET http://localhost:8080/api/classes/9999
+Accept: application/json
+
+###
+# 6. Update ClassRoom Name
+PUT http://localhost:8080/api/classes/1
+Content-Type: application/json
+
+{
+  "name": "Class 1A Updated"
+}
+
+###
+# 7. Get Students of ClassRoom (Class 1A Updated)
+GET http://localhost:8080/api/classes/1/students
+Accept: application/json
+
+###
+# 8. Get Teachers/Assignments of ClassRoom (Class 1A Updated)
+GET http://localhost:8080/api/classes/1/teachers
+Accept: application/json
+
+###
+# 9. Get Assignments of ClassRoom
+GET http://localhost:8080/api/classes/1/assignments
+Accept: application/json
+
+
+### Subject Endpoints
+
+# 10. Get all subjects
+GET http://localhost:8080/api/subjects
+Accept: application/json
+
+###
+# 11. Create Subject (Valid)
+POST http://localhost:8080/api/subjects
+Content-Type: application/json
+
+{
+  "name": "Mathematics"
+}
+
+###
+# 12. Create Subject (Duplicate Check -> 400 IllegalState)
+POST http://localhost:8080/api/subjects
+Content-Type: application/json
+
+{
+  "name": "Mathematics"
+}
+
+###
+# 13. Get Subject by ID
+GET http://localhost:8080/api/subjects/1
+Accept: application/json
+
+###
+# 14. Update Subject
+PUT http://localhost:8080/api/subjects/1
+Content-Type: application/json
+
+{
+  "name": "Advanced Mathematics"
+}
+
+
+### Teacher Endpoints
+
+# 15. Get all teachers
+GET http://localhost:8080/api/teachers
+Accept: application/json
+
+###
+# 16. Create Teacher (Valid -> should get ID 2001)
+POST http://localhost:8080/api/teachers
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "john.doe@school.com"
+}
+
+###
+# 17. Create Teacher (Duplicate Email -> 409 Conflict)
+POST http://localhost:8080/api/teachers
+Content-Type: application/json
+
+{
+  "firstName": "Jane",
+  "lastName": "Smith",
+  "email": "john.doe@school.com"
+}
+
+###
+# 18. Create Teacher (Validation Failure - invalid email)
+POST http://localhost:8080/api/teachers
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "invalid-email-format"
+}
+
+###
+# 19. Get Teacher by ID
+GET http://localhost:8080/api/teachers/2001
+Accept: application/json
+
+###
+# 20. Update Teacher
+PUT http://localhost:8080/api/teachers/2001
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe Modified",
+  "email": "john.doe.modified@school.com"
+}
+
+###
+# 21. Get Teacher Assignments
+GET http://localhost:8080/api/teachers/2001/assignments
+Accept: application/json
+
+
+### Student Endpoints
+
+# 22. Get all students
+GET http://localhost:8080/api/students
+Accept: application/json
+
+###
+# 23. Create Student (Valid -> should get ID 1001)
+POST http://localhost:8080/api/students
+Content-Type: application/json
+
+{
+  "firstName": "Alice",
+  "lastName": "Johnson",
+  "email": "alice.johnson@school.com",
+  "birthDate": "2008-05-15",
+  "classRoomId": 1
+}
+
+###
+# 24. Create Student (Duplicate Email -> 409 Conflict)
+POST http://localhost:8080/api/students
+Content-Type: application/json
+
+{
+  "firstName": "Bob",
+  "lastName": "Miller",
+  "email": "alice.johnson@school.com",
+  "birthDate": "2007-10-20",
+  "classRoomId": 1
+}
+
+###
+# 25. Create Student (Validation Failure - missing classroom ID)
+POST http://localhost:8080/api/students
+Content-Type: application/json
+
+{
+  "firstName": "Bob",
+  "lastName": "Miller",
+  "email": "bob.miller@school.com",
+  "birthDate": "2007-10-20"
+}
+
+###
+# 26. Get Student by ID
+GET http://localhost:8080/api/students/1001
+Accept: application/json
+
+###
+# 27. Update Student
+PUT http://localhost:8080/api/students/1001
+Content-Type: application/json
+
+{
+  "firstName": "Alice Updated",
+  "lastName": "Johnson",
+  "email": "alice.johnson.updated@school.com",
+  "birthDate": "2008-05-15",
+  "classRoomId": 1
+}
+
+
+### Employee Endpoints
+
+# 28. Get all employees
+GET http://localhost:8080/api/employees
+Accept: application/json
+
+###
+# 29. Create Employee (Valid -> should get ID 3001)
+POST http://localhost:8080/api/employees
+Content-Type: application/json
+
+{
+  "firstName": "Sarah",
+  "lastName": "Connor",
+  "email": "sarah.connor@school.com",
+  "position": "Administrator"
+}
+
+###
+# 30. Get Employee by ID
+GET http://localhost:8080/api/employees/3001
+Accept: application/json
+
+###
+# 31. Update Employee
+PUT http://localhost:8080/api/employees/3001
+Content-Type: application/json
+
+{
+  "firstName": "Sarah",
+  "lastName": "Connor",
+  "email": "sarah.connor.new@school.com",
+  "position": "Senior Administrator"
+}
+
+###
+# 32. Delete Employee
+DELETE http://localhost:8080/api/employees/3001
+
+
+### TeachingAssignment Endpoints
+
+# 33. Get all teaching assignments
+GET http://localhost:8080/api/teaching-assignments
+Accept: application/json
+
+###
+# 34. Create Teaching Assignment (Teacher 2001, ClassRoom 1, Subject 1)
+POST http://localhost:8080/api/teaching-assignments
+Content-Type: application/json
+
+{
+  "teacherId": 2001,
+  "classRoomId": 1,
+  "subjectId": 1
+}
+
+
+### Advanced Integrity Constraints Check
+
+###
+# 35. Try to delete ClassRoom 1 (which still has student Alice and assignment) -> Expect 400 Bad Request
+DELETE http://localhost:8080/api/classes/1
+
+###
+# 36. Try to delete Subject 1 (which has assignment) -> Expect 400 Bad Request
+DELETE http://localhost:8080/api/subjects/1
+
+###
+# 37. Delete Student Alice (ID 1001)
+DELETE http://localhost:8080/api/students/1001
+
+###
+# 38. Delete Teacher John (ID 2001) -> Since teaching assignment exists, expect 409 Conflict due to DB FK constraint
+DELETE http://localhost:8080/api/teachers/2001
