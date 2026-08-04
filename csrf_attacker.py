@@ -4,7 +4,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 PAGE = b"""<!doctype html>
 <html lang=\"en\"><meta charset=\"utf-8\"><title>Local CSRF Demo</title>
 <h1>Controlled CSRF Demo Page</h1>
-<p>When clicked, the browser submits a form to the local Java backend.
+<p>When this page loads, the browser automatically submits a form
+to the local Java backend.
 This page does not know or see the HttpOnly cookie.</p>
 <form
     id="csrfForm"
