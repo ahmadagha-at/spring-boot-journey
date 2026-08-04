@@ -1,2 +1,23 @@
-# Project exclude paths
-/target/
+# Maven
+target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Python
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.pyc
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Logs and operating-system files
+*.log
+.DS_Store
+Thumbs.db
