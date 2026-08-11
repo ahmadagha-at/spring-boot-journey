@@ -15,7 +15,7 @@
     <artifactId>sentinelledger</artifactId>
     <version>1.0.0</version>
     <name>SentinelLedger</name>
-    <description>Tamper-evident distributed security event ledger</description>
+    <description>Tamper-evident append-only security event ledger</description>
 
     <properties>
         <java.version>21</java.version>
