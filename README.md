@@ -158,7 +158,6 @@ Both checkout and cancellation are annotated with:
 ```java
 @Transactional
 ```
-füge diesen Abschnitt ein:
 
 ````md
 ### Transactional Event Processing
