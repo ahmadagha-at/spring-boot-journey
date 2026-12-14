@@ -1,0 +1,36 @@
+# ──────────────────────────────
+# Maven
+# ──────────────────────────────
+target/
+
+# ──────────────────────────────
+# IDE (IntelliJ IDEA, VS Code, Eclipse)
+# ──────────────────────────────
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+*.swp
+*.swo
+
+# ──────────────────────────────
+# Environment / Secrets
+# ──────────────────────────────
+# The .env file contains database passwords and other secrets.
+# NEVER commit it to version control.
+.env
+
+# ──────────────────────────────
+# Operating System
+# ──────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ──────────────────────────────
+# Logs
+# ──────────────────────────────
+*.log
+logs/
