@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>CSRF Lab</title></head>
+<body>
+  <h1>Lab 1: CSRF</h1>
+  <p>The JWT is stored in an <code>HttpOnly</code> cookie. JavaScript cannot see its value.</p>
+  <button id="login">Sign in as alice</button>
+  <button id="status">Read current status</button>
+  <pre id="out"></pre>
+  <p>After signing in, open <a href="http://127.0.0.1:5050" target="_blank">the local attacker page</a>.</p>
+  <script>
+    const out = document.querySelector('#out');
+    document.querySelector('#login').onclick = async () => {
+      const r = await fetch('/api/csrf/login', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({username: 'alice', password: 'learning123'})
+      });
+      out.textContent = await r.text();
+    };
+    document.querySelector('#status').onclick = async () => {
+      const r = await fetch('/api/csrf/status');
+      out.textContent = await r.text();
+    };
+  </script>
+</body>
+</html>
